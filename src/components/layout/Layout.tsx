@@ -1,15 +1,31 @@
+import { useState } from 'react';
 import { SearchBar } from '../search/SearchBar/SearchBar';
 import { MockCard } from '../../utils/mockData';
 import { SavedLocations } from '../saved/SavedLocation/SavedLocation';
 import { WeatherCard } from '../weather/WeatherCard/WeatherCard';
+import type { Units } from '../../utils/types';
 
 export function Layout() {
   const mockArray = [MockCard, MockCard];
+  const [city, setCity] = useState('');
+  const [unit, setUnit] = useState<Units>('metric');
+
+  function handleSearch() {
+    const trimmedQuery = city.trim();
+    if (!trimmedQuery) return;
+    setCity(trimmedQuery);
+  }
 
   return (
     <>
       <section id="section-search" className="section">
-        <SearchBar />
+        <SearchBar
+          city={city}
+          unit={unit}
+          onCityChange={setCity}
+          onUnitChange={setUnit}
+          onSearch={handleSearch}
+        />
       </section>
       <section id="section-card" className="section">
         <WeatherCard {...MockCard} />

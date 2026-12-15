@@ -1,25 +1,29 @@
-import { useState, type ChangeEvent } from 'react';
+import { type ChangeEvent } from 'react';
+import type { Units } from '../../../utils/types';
 
 const UNITS = ['metric', 'imperial'] as const;
 
-export function UnitToggle() {
-  const [unit, setUnit] = useState('metric');
+interface UnitToggleProps {
+  unit: Units;
+  onUnitChange: (unit: Units) => void;
+}
 
+export function UnitToggle(props: UnitToggleProps) {
   function handleUnitChange(e: ChangeEvent<HTMLSelectElement>) {
-    setUnit(e.target.value);
+    props.onUnitChange(e.target.value as Units);
   }
 
   return (
-    <div className="wrapper select-wrapper">
+    <div className="wrapper-select">
       <select
         className="select"
-        value={unit}
+        value={props.unit}
         id="unit-select"
         name="units"
         onChange={handleUnitChange}
       >
-        {UNITS.map((item, i) => (
-          <option key={i} value={item}>
+        {UNITS.map((item) => (
+          <option key={item} value={item}>
             {item}
           </option>
         ))}

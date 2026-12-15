@@ -1,10 +1,12 @@
-import { useState, type ChangeEvent } from 'react';
+import { type ChangeEvent } from 'react';
+interface SearchInputProps {
+  city: string;
+  onCityChange: (city: string) => void;
+}
 
-export function SearchInput() {
-  const [city, setCity] = useState('');
-
+export function SearchInput(props: SearchInputProps) {
   function handleInputChange(e: ChangeEvent<HTMLInputElement>) {
-    setCity(e.target.value);
+    props.onCityChange(e.target.value);
   }
 
   return (
@@ -14,8 +16,8 @@ export function SearchInput() {
         id="city-input"
         type="text"
         placeholder="Enter a city..."
-        value={city}
-        onChange={(e) => handleInputChange(e)}
+        value={props.city}
+        onChange={handleInputChange}
       />
     </label>
   );

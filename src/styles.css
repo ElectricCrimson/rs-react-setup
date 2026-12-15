@@ -62,12 +62,13 @@ html {
   font-size: 1.8rem;
 }
 
-.wrapper {
+.wrapper,
+.form {
   display: flex;
   justify-content: center;
 }
 
-.wrapper-search {
+.form-search {
   gap: 2.4rem;
 }
 
@@ -128,7 +129,7 @@ html {
   border-radius: 50%;
 }
 
-.select-wrapper {
+.wrapper-select {
   position: relative;
   display: inline-block;
   width: 18rem;
