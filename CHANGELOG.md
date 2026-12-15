@@ -44,3 +44,31 @@
   collection exists) · full Error Boundary design: fallback content, recovery/retry, what is logged (revisit at that
   stage) · whether the fetch layer also earns a custom hook (revisit at the fetch stage) · testing strategy
   (revisit before writing tests).
+
+## 2026-12-15 — Card boundary: current result vs saved item
+
+- **Did:** Settled how the weather card is split, before wiring the saved list. Static frame exists
+  (`App → Layout → [SearchBar, WeatherCard, FavoriteLocation]`, mock data in `utils/MockData.ts`, global `styles.css`);
+  `pnpm lint`, `pnpm format` and `pnpm build` are green.
+- **Options considered:** (A) one card with `mode`/`isSaved` props and a heart that toggles add/remove;
+  (B) two components — result card (add only) and a saved-location item (remove + refetch + its own status), with a
+  shared presentational child if the duplicated markup earns it; (C) one card with a `variant` prop. Criteria: how much
+  markup is genuinely shared, how many props/branches the card would need, whether a filled heart silently deleting
+  saved data is acceptable, and which is easier to render and test in isolation.
+- **Decision & justification:** **(B) two components** — the student's reason: it simplifies rendering, testing, and
+  further refinement. Identity/dedupe rule: saved locations are matched **by coordinates**, with the stored `id`
+  derived from `latitude`/`longitude` so the same place cannot be saved twice. Id = coordinates **rounded to 4
+  decimals** and joined (chosen because Open-Meteo returns coordinates at that precision). Same place saved again with
+  different units → **update the stored `units`** rather than ignore. When the current result is already saved, the
+  result card shows the **filled icon and a disabled save button**.
+- **Concepts explained:** types and values live in separate TypeScript namespaces, so an interface named
+  `SavedLocation` does not collide with a component of that name (the clash was same-name imports/interfaces in one
+  scope); the task fixes the interface name `SavedLocation`, component names are free. Identity/dedupe as the rule
+  behind "already saved". Derived id vs opaque id (one rule vs two checks). `aria-pressed` for toggle semantics; a
+  distinct filled/outline icon is required if the heart ever toggles. Because `tempC` is the canonical stored value and
+  conversion happens at display, changing `units` does not invalidate the cached weather — provided the fetch layer
+  normalises the API response back to Celsius when imperial was requested.
+- **TODO:** Implement the identity check as `upsert` in `add` (replace `units` on match, otherwise insert); keep the
+  fetch layer normalising API output to `tempC` so `units` stays display-only; add the extra icons (remove/refetch)
+  and the saved item's per-item `status`/`error` rendering; give the disabled save button a meaningful accessible name
+  ("Saved"); extract a shared `WeatherInfo` only if the duplicated markup proves real.
