@@ -1,18 +1,19 @@
 import type { SavedLocation } from '../../../utils/types';
-import { WeatherCard } from '../../weather/WeatherCard/WeatherCard';
+import { SavedCard } from '../SavedCard/SavedCard';
 
-type FavoriteLocationProps = {
+type SavedLocationsProps = {
   locations: SavedLocation[];
+  onRemove: (id: string) => void;
 };
 
-export function SavedLocations({ locations }: FavoriteLocationProps) {
+export function SavedLocations({ locations, onRemove }: SavedLocationsProps) {
   return (
     <>
       <h2 className="heading heading-secondary">Saved</h2>
       <div className="wrapper wrapper-saved">
         {locations.length > 0
-          ? locations.map((location, i) => (
-              <WeatherCard key={`${location.id}-${i}`} {...location} />
+          ? locations.map((location) => (
+              <SavedCard key={location.id} {...location} onRemove={() => onRemove(location.id)} />
             ))
           : null}
       </div>

@@ -3,10 +3,13 @@ import { SearchBar } from '../search/SearchBar/SearchBar';
 import { MockCard } from '../../utils/mockData';
 import { SavedLocations } from '../saved/SavedLocation/SavedLocation';
 import { WeatherCard } from '../weather/WeatherCard/WeatherCard';
-import type { Units } from '../../utils/types';
+import type { SavedLocation, Units } from '../../utils/types';
 
 export function Layout() {
-  const mockArray = [MockCard, MockCard];
+  const [locations, setLocations] = useState<SavedLocation[]>([
+    { ...MockCard, id: '1' },
+    { ...MockCard, id: '2' },
+  ]);
   const [city, setCity] = useState('');
   const [unit, setUnit] = useState<Units>('metric');
 
@@ -14,6 +17,10 @@ export function Layout() {
     const trimmedQuery = city.trim();
     if (!trimmedQuery) return;
     setCity(trimmedQuery);
+  }
+
+  function handleRemove(id: string) {
+    setLocations((prev) => prev.filter((item) => item.id !== id));
   }
 
   return (
@@ -31,7 +38,7 @@ export function Layout() {
         <WeatherCard {...MockCard} />
       </section>
       <section id="section-saved" className="section">
-        <SavedLocations locations={mockArray} />
+        <SavedLocations locations={locations} onRemove={handleRemove} />
       </section>
     </>
   );
