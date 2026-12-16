@@ -79,3 +79,23 @@
   rendering before the state-tool decision. The `useState` vs `useReducer` decision is now **due**: add, per-item
   refetch, and persistence stay paused until it is logged. `src/api/WeatherApi.ts` is an untracked draft, to be
   committed with the fetch step rather than with UI work.
+
+## 2026-12-16 — Collection state tool: `useReducer`
+
+- **Did:** Chose the state tool for the saved-locations collection and its per-item fetch lifecycle. The collection
+  currently sits in `Layout` as `useState` only as a preview; this entry supersedes that placeholder.
+- **Options considered:** `useState<SavedLocation[]>` with setter-based updates vs `useReducer` with an action per
+  transition. Criteria: how add/remove/refetch stay consistent as the collection changes, how many places can set an
+  item's `status`, how naturally per-item loading/error falls out, which one can be unit-tested with no React or DOM,
+  what each means for `useLocalStorage`, and whether the boilerplate earns its keep for ~6 actions. Reading:
+  `docs/hooks.md` → _Basic Hooks_ (`useState`) and _Advanced Hooks_ (`useReducer`).
+- **Decision & justification:** **`useReducer`** — the student's reason: it is easier to manage the different kinds of
+  state transitions in one place. `city` and `units` stay in `useState`; only the collection moves.
+- **Concepts explained:** a reducer is a pure `(state, action) => state` function, so ids/timestamps must be generated
+  in the caller and passed in the action payload; a discriminated union of action types gives exhaustive switch
+  checking; a pure reducer is testable without rendering; the hook (`useSavedLocations`) becomes the only place that
+  knows how to update the collection, so `Layout` keeps only handlers/coordination.
+- **TODO:** Define the action list and the reducer's state shape (array of `SavedLocation`); decide hydration with
+  `useLocalStorage` (lazy initial state vs a `HYDRATE` action); implement `add` as upsert by the coordinate id and
+  `remove`; add `REFETCH_START`/`REFETCH_SUCCESS`/`REFETCH_ERROR` for the per-item lifecycle; then move `handleRemove`
+  and friends out of `Layout` into the hook.
