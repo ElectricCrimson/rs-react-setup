@@ -18,32 +18,22 @@ export function savedLocationsReducer(
   switch (action.type) {
     case 'add': {
       const id = makeId(action.card.latitude, action.card.longitude);
+      const newCard: SavedLocation = {
+        id,
+        name: action.card.name,
+        latitude: action.card.latitude,
+        longitude: action.card.longitude,
+        units: action.card.units,
+        weather: action.card.weather,
+        status: 'success',
+        error: undefined,
+      };
       const existCard = locations.some((item) => item.id === id);
-      if (!existCard)
-        return [
-          ...locations,
-          {
-            id,
-            name: action.card.name,
-            latitude: action.card.latitude,
-            longitude: action.card.longitude,
-            units: action.card.units,
-            weather: action.card.weather,
-            status: 'success',
-          },
-        ];
+      if (!existCard) {
+        return [...locations, newCard];
+      }
 
-      return locations.map((item) =>
-        item.id === id
-          ? {
-              ...item,
-              units: action.card.units,
-              weather: action.card.weather,
-              status: 'success',
-              error: undefined,
-            }
-          : item,
-      );
+      return locations.map((item) => (item.id === id ? { ...item, ...newCard } : item));
     }
     case 'remove': {
       return locations.filter((item) => item.id !== action.id);
@@ -65,8 +55,9 @@ export function savedLocationsReducer(
         item.id === action.id ? { ...item, status: 'error', error: action.error } : item,
       );
     }
+    default: {
+      const never: never = action;
+      return never;
+    }
   }
-
-  const never: never = action;
-  return never;
 }
