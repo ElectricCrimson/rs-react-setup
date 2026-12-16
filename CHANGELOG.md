@@ -72,3 +72,10 @@
   fetch layer normalising API output to `tempC` so `units` stays display-only; add the extra icons (remove/refetch)
   and the saved item's per-item `status`/`error` rendering; give the disabled save button a meaningful accessible name
   ("Saved"); extract a shared `WeatherInfo` only if the duplicated markup proves real.
+
+## 2026-12-16 — Note: saved collection held in placeholder state
+
+- The saved collection now exists as `useState` in `Layout` with a working per-item remove, used to preview props and
+  rendering before the state-tool decision. The `useState` vs `useReducer` decision is now **due**: add, per-item
+  refetch, and persistence stay paused until it is logged. `src/api/WeatherApi.ts` is an untracked draft, to be
+  committed with the fetch step rather than with UI work.
