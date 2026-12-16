@@ -115,3 +115,39 @@
   `const never: never = action` instead of a `default` case.
 - **TODO:** Reducer unit tests (add to empty, duplicate add updates `units`, remove, refetch start/success/error,
   unknown id); extract `updateItem` to clear the `max-lines-per-function` warning; then Feature 3.
+
+## 2026-12-17 — Fetch layer: error handling and effect cleanup
+
+- **Did:** Built `getCurrentWeather` (geocoding → forecast) returning `CurrentWeather` with
+  `weather: { tempC, code, fetchedAt }`; moved the shared `WeatherData` type into `utils/types.ts`; corrected the
+  Open-Meteo endpoints; made failure messages user-facing; threaded `signal` through both requests.
+- **Options considered:** how the api reports failure — throw + `try/catch` in the effect vs returning a
+  discriminated `{ ok: true; data } | { ok: false; error }`; effect cleanup — `AbortController` passed to `fetch`
+  vs ignoring stale responses with a flag. Criteria: whether TS forces the failure path to be handled, where the
+  human-readable message is built, cancellation vs ignoring, state updates after unmount, StrictMode double-invoke,
+  and how much bookkeeping each adds. Reading: `docs/hooks.md` → _Basic Hooks_ (`useEffect`).
+- **Decision & justification:** student chose **throw + `try/catch`** — "less code: no need to declare separate
+  wrapper types for each step or to check `if (!result.ok)` after every call"; and **`AbortController`** — "cancels
+  the operation as soon as the user enters a new city".
+- **Concepts explained:** `URLSearchParams` handles encoding; user-facing error strings must not expose status
+  codes; `TypeError` for an unexpected response shape; `AbortError` must be ignored in the catch; the api stays
+  units-agnostic (always canonical Celsius) and the caller adds `units` when composing `ResultData`.
+- **TODO:** wire `Layout`: submitted `{ city, units }` request state, `useEffect` with abort cleanup, loading
+  indicator and error rendering; then save-to-collection via reducer; then tests.
+
+## 2026-12-17 — Location label includes country
+
+- **Did:** Appended the geocoding result's `country` to the displayed location name (`"Hi, Timor-Leste"`,
+  `"Prague, Czechia"`) in `getCurrentLocation`; falls back to the bare name when `country` is absent or identical.
+- **Options considered:** leave the geocoder's result as-is (`"Hi"` and `"Hello"` are real populated places in
+  Timor-Leste and Burkina Faso); label with country; filter weak matches by `feature_code`/`population`; show
+  multiple matches (`count=5`). Criteria: whether the user can tell the place is not theirs, whether the fixed
+  single-string `SavedLocation.name` shape is preserved, false negatives for small real hometowns, and scope of the
+  search flow. Reading: live geocoding responses for `Hi`, `Hello`, `London`, `Springfld`.
+- **Decision & justification:** **Label with country** — the student's reason: with the country visible a user
+  instantly sees "Hello" (or "Hi" or "Bomba") is a real place in a specific country, e.g. "Hello, Burkina Faso",
+  and not an irrelevant query.
+- **Concepts explained:** the geocoding endpoint is a gazetteer of populated places (villages included), exact-name
+  matching with no fuzzy fallback; `feature_code` (`PPLC` capital vs `PPL` village) and `population` are available
+  if filtering is wanted later.
+- **TODO:** wire save-to-collection via the reducer; then per-item refetch; then hooks/persistence and tests.
