@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { SearchBar } from '../search/SearchBar/SearchBar';
 import { MockCard } from '../../utils/mockData';
-import { SavedLocations } from '../saved/SavedLocation/SavedLocation';
+import { SavedLocations } from '../saved/SavedLocations/SavedLocations';
 import { WeatherCard } from '../weather/WeatherCard/WeatherCard';
 import type { SavedLocation, Units } from '../../utils/types';
 
