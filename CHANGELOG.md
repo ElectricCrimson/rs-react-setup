@@ -99,3 +99,19 @@
   `useLocalStorage` (lazy initial state vs a `HYDRATE` action); implement `add` as upsert by the coordinate id and
   `remove`; add `REFETCH_START`/`REFETCH_SUCCESS`/`REFETCH_ERROR` for the per-item lifecycle; then move `handleRemove`
   and friends out of `Layout` into the hook.
+
+## 2026-12-16 — Testing strategy deferred; fetch feature brought forward
+
+- **Did:** Committed the pure `savedLocations` reducer and moved on to Feature 3 (fetch, loading, error) instead of
+  writing reducer unit tests.
+- **Options considered:** testing strategy — pure-logic unit tests only; layer by layer (reducer + hook + components +
+  boundary); behaviour-first through the rendered UI; hybrid. Criteria: what fails silently if untested, the task's
+  coverage bar (≥80% statements, ≥50% branch/function/line), how the network is mocked so no real request runs, where
+  the Error Boundary fallback is tested, and whether a test asserts behaviour or restates implementation. Reading:
+  `docs/README.md` → Vitest / RTL links, and the coverage section of `docs/TASK.md`.
+- **Decision & justification:** Deferred by student — out of session time; revisit before the coverage bar and the PR.
+- **Concepts explained:** reducer purity and per-action payloads; `makeId` as the single exported coordinate-derived id
+  (4-decimal rounding + delimiter) shared by `add` and the future `isSaved`; exhaustiveness via
+  `const never: never = action` instead of a `default` case.
+- **TODO:** Reducer unit tests (add to empty, duplicate add updates `units`, remove, refetch start/success/error,
+  unknown id); extract `updateItem` to clear the `max-lines-per-function` warning; then Feature 3.
