@@ -1,15 +1,10 @@
-function handleRefreshClick() {
-  console.log('clicked');
+interface RefreshButtonProps {
+  onRefresh: () => void;
 }
 
-export function RefreshButton() {
+export function RefreshButton({ onRefresh }: RefreshButtonProps) {
   return (
-    <button
-      className="btn btn-refresh"
-      type="button"
-      aria-label="Refresh Card"
-      onClick={handleRefreshClick}
-    >
+    <button className="btn btn-refresh" type="button" aria-label="Refresh Card" onClick={onRefresh}>
       Refresh
     </button>
   );

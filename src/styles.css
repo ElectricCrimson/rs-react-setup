@@ -125,6 +125,7 @@ html {
 
 .btn-refresh {
   width: 18rem;
+  margin-top: auto;
 }
 
 .btn-save {
@@ -157,7 +158,7 @@ html {
   text-transform: capitalize;
 }
 
-.select-wrapper::after {
+.wrapper-select::after {
   content: '' / '';
   position: absolute;
   top: 50%;
@@ -179,7 +180,7 @@ html {
   box-sizing: border-box;
   width: 35rem;
   padding: 1rem 1.2rem;
-  font: inherit;
+  font-family: 'Roboto', sans-serif;
   font-size: 1.6rem;
   line-height: 1.4;
   color: #1f2937;
@@ -222,6 +223,7 @@ html {
 
 .wrapper-info {
   margin-top: 3rem;
+  margin-bottom: 1.5rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -280,4 +282,8 @@ html {
 .btn-remove:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
+}
+
+.text-status {
+  font-size: 1.3rem;
 }

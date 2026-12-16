@@ -5,11 +5,15 @@ import { SavedLocations } from '../saved/SavedLocation/SavedLocation';
 import { WeatherCard } from '../weather/WeatherCard/WeatherCard';
 import type { SavedLocation, Units } from '../../utils/types';
 
+function handleRefresh() {}
+
 export function Layout() {
   const [locations, setLocations] = useState<SavedLocation[]>([
     { ...MockCard, id: '1' },
-    { ...MockCard, id: '2' },
+    { ...MockCard, id: '2', status: 'error' },
+    { ...MockCard, id: '3', status: 'loading' },
   ]);
+
   const [city, setCity] = useState('');
   const [unit, setUnit] = useState<Units>('metric');
 
@@ -38,7 +42,7 @@ export function Layout() {
         <WeatherCard {...MockCard} />
       </section>
       <section id="section-saved" className="section">
-        <SavedLocations locations={locations} onRemove={handleRemove} />
+        <SavedLocations locations={locations} onRemove={handleRemove} onRefresh={handleRefresh} />
       </section>
     </>
   );

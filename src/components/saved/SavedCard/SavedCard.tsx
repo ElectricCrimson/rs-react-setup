@@ -4,6 +4,7 @@ import { RemoveButton } from '../buttons/RemoveButton';
 
 type SavedCardProps = SavedLocation & {
   onRemove: () => void;
+  onRefresh: () => void;
 };
 
 export function SavedCard(props: SavedCardProps) {
@@ -16,20 +17,17 @@ export function SavedCard(props: SavedCardProps) {
   function renderContent() {
     switch (props.status) {
       case 'idle':
-        return <p>Not loaded yet</p>;
+        return <p className="text text-status">Not loaded yet</p>;
       case 'loading':
-        return <p>Loading...</p>;
+        return <p className="text text-status">Loading...</p>;
       case 'success':
         return (
-          <>
-            <h3 className="heading heading-tertiary">{props.name}</h3>
-            <h2 className="heading heading-secondary">
-              {temperature}°{props.units === 'metric' ? 'C' : 'F'}
-            </h2>
-          </>
+          <h2 className="heading heading-secondary">
+            {temperature}°{props.units === 'metric' ? 'C' : 'F'}
+          </h2>
         );
       case 'error':
-        return <p>{props.error ?? 'Could not load weather'}</p>;
+        return <p className="text text-status">{props.error ?? 'Could not load weather'}</p>;
     }
   }
 
@@ -39,8 +37,11 @@ export function SavedCard(props: SavedCardProps) {
         <div className="wrapper-btn">
           <RemoveButton onRemove={props.onRemove} />
         </div>
-        <div className="wrapper wrapper-info">{renderContent()}</div>
-        <RefreshButton />
+        <div className="wrapper wrapper-info">
+          <h3 className="heading heading-tertiary">{props.name}</h3>
+          {renderContent()}
+        </div>
+        <RefreshButton onRefresh={props.onRefresh} />
       </article>
     </div>
   );

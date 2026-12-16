@@ -11,3 +11,11 @@ export interface SavedLocation {
   status: Status;
   error?: string;
 }
+
+export interface ResultData {
+  name: string;
+  latitude: number;
+  longitude: number;
+  units: Units;
+  weather?: { tempC: number; code: number; fetchedAt: number };
+}
