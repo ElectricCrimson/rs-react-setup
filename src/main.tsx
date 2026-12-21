@@ -14,7 +14,12 @@
  */
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router';
 import { App } from './App.tsx';
+import { AboutPage } from './pages/AboutPage.tsx';
+import { NotFoundPage } from './pages/404Page.tsx';
+import { CatalogPage } from './pages/CatalogPage.tsx';
+import './styles.css';
 
 const rootElement = document.querySelector('#root');
 if (!rootElement) {
@@ -23,6 +28,15 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <App />
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<App />}>
+          <Route index element={<Navigate to="/catalog" replace />} />
+          <Route path="catalog" element={<CatalogPage />}></Route>
+          <Route path="about" element={<AboutPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   </StrictMode>,
 );
