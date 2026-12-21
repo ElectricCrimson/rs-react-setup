@@ -1,0 +1,69 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%;
+}
+
+.header {
+  margin-top: 3rem;
+}
+
+.header,
+.main {
+  font-family: 'Roboto', sans-serif;
+}
+
+.header,
+.main,
+.section {
+  max-width: 144rem;
+}
+
+.nav {
+  display: flex;
+  gap: 4rem;
+  justify-content: center;
+  font-size: 1.8rem;
+  font-family: 'Roboto', sans-serif;
+}
+
+.heading {
+  text-align: center;
+  font-weight: 400;
+}
+
+.heading-primary {
+  margin: 5rem 0 7rem 0;
+  font-size: 3.4rem;
+  color: rgb(83, 83, 83);
+}
+
+.heading-secondary {
+  font-size: 2.4rem;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+}
+
+.link:link {
+  font-size: 2rem;
+}
+
+.text {
+  font-size: 1.6rem;
+}
+
+#section-about .text {
+  max-width: 40rem;
+  margin-bottom: 2rem;
+}
